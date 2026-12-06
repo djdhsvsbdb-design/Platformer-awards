@@ -8,61 +8,100 @@
   <title>Platformer Awards — Geometry Dash</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-    :root{color-scheme:dark;--bg:#090909;--panel:#111;--panel2:#171717;--line:#292929;--muted:#858585;--white:#f5f5f2;--soft:#c9c9c4;--max:1180px}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Manrope,Arial,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}
+    :root{color-scheme:dark;--bg:#090909;--panel:#111;--line:#292929;--muted:#858585;--white:#f5f5f2;--max:1180px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Manrope,Arial,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}
     .wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.mono,.eyebrow,.tag,.nav-link,.number{font-family:"DM Mono",monospace;text-transform:uppercase;letter-spacing:.11em}
-    .topline{height:3px;background:var(--white)}header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#090909ed;backdrop-filter:blur(14px);z-index:10}
-    .nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:12px;align-items:center;font-size:14px;font-weight:800;letter-spacing:.06em}.brand-mark{width:30px;height:30px;border:1px solid var(--white);display:grid;place-items:center;font-size:16px;transform:rotate(45deg)}.brand-mark span{transform:rotate(-45deg)}
-    .nav-links{display:flex;gap:30px}.nav-link{font-size:10px;color:#aaa;transition:color .2s}.nav-link:hover,.nav-link.active{color:#fff}.nav-cta{border:1px solid #555;padding:11px 16px;font-size:11px;font-weight:700;transition:.2s}.nav-cta:hover{background:#fff;color:#000}
-    .hero{padding:106px 0 84px;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}.hero:after{content:"";position:absolute;width:480px;height:480px;border:1px solid #242424;border-radius:50%;right:-80px;top:-155px;box-shadow:0 0 0 45px #ffffff03,0 0 0 90px #ffffff02;pointer-events:none}
+    .topline{height:3px;background:var(--white);transform-origin:left;animation:topline-in 1.1s cubic-bezier(.2,.8,.2,1) both}header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#090909ed;backdrop-filter:blur(14px);z-index:10}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:12px;align-items:center;font-size:14px;font-weight:800;letter-spacing:.06em}.brand-mark{width:30px;height:30px;border:1px solid var(--white);display:grid;place-items:center;font-size:16px;transform:rotate(45deg);transition:transform .5s}.brand:hover .brand-mark{transform:rotate(135deg)}.brand-mark span{transform:rotate(-45deg)}
+    .nav-links{display:flex;gap:30px}.nav-link{font-size:10px;color:#aaa;transition:color .2s}.nav-link:hover,.nav-link.active{color:#fff}.nav-cta{border:1px solid #555;padding:11px 16px;font-size:11px;font-weight:700;transition:.25s}.nav-cta:hover{background:#fff;color:#000;transform:translateY(-2px)}
+    .hero{padding:106px 0 84px;position:relative;overflow:hidden;border-bottom:1px solid var(--line);isolation:isolate}
+    .hero:before,.hero:after{content:"";position:absolute;pointer-events:none;z-index:-1}.hero:before{width:620px;height:620px;border:1px solid #242424;border-radius:50%;right:-120px;top:-210px;box-shadow:0 0 0 45px #ffffff03,0 0 0 90px #ffffff02,0 0 0 135px #ffffff015;animation:orbit 32s linear infinite}.hero:after{width:260px;height:260px;border:1px solid #292929;right:80px;top:80px;transform:rotate(45deg);animation:float-shape 9s ease-in-out infinite alternate}
+    .hero-grid{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.18;background-image:linear-gradient(#333 1px,transparent 1px),linear-gradient(90deg,#333 1px,transparent 1px);background-size:70px 70px;mask-image:linear-gradient(90deg,transparent 15%,#000 100%);animation:grid-drift 24s linear infinite}
     .eyebrow{font-size:10px;color:#aaa;display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:22px;height:1px;background:#aaa}
-    h1{font-size:clamp(54px,9vw,112px);line-height:.91;letter-spacing:-.085em;margin:28px 0 24px;font-weight:800;max-width:900px}h1 span{color:#777}.hero-copy{font-size:15px;line-height:1.8;color:#aaa;max-width:510px}.hero-bottom{display:flex;align-items:center;gap:14px;margin-top:38px;flex-wrap:wrap}.button{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:15px 20px;background:var(--white);color:#090909;font-size:11px;font-weight:800;letter-spacing:.04em;border:1px solid var(--white);cursor:pointer;transition:.2s}.button:hover{background:transparent;color:var(--white)}.button.secondary{background:transparent;color:var(--white);border-color:#444}.button.secondary:hover{background:#fff;color:#000}.arrow{font-size:16px}
-    .hero-stats{display:flex;gap:50px;margin-top:75px}.stat strong{display:block;font-size:24px;letter-spacing:-.05em}.stat span{font:9px "DM Mono",monospace;color:#777;letter-spacing:.1em;text-transform:uppercase}
+    h1{font-size:clamp(54px,9vw,112px);line-height:.91;letter-spacing:-.085em;margin:28px 0 24px;font-weight:800;max-width:900px}h1 span{color:#777;display:inline-block;animation:title-shine 6s ease-in-out 1.4s infinite}.hero-copy{font-size:15px;line-height:1.8;color:#aaa;max-width:510px}.hero-bottom{display:flex;align-items:center;gap:14px;margin-top:38px;flex-wrap:wrap}.button{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:15px 20px;background:var(--white);color:#090909;font-size:11px;font-weight:800;letter-spacing:.04em;border:1px solid var(--white);cursor:pointer;transition:transform .25s,background .25s,color .25s,border-color .25s}.button:hover{background:transparent;color:var(--white);transform:translateY(-3px)}.button.secondary{background:transparent;color:var(--white);border-color:#444}.button.secondary:hover{background:#fff;color:#000;border-color:#fff}.arrow{font-size:16px;transition:transform .25s}.button:hover .arrow{transform:translate(3px,3px)}
+    .hero-stats{display:flex;gap:50px;margin-top:75px}.stat strong{display:block;font-size:24px;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.stat span{font:9px "DM Mono",monospace;color:#777;letter-spacing:.1em;text-transform:uppercase}
     section{padding:82px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:32px}.section-index{font:10px "DM Mono",monospace;color:#777}.section-title{font-size:clamp(30px,5vw,48px);letter-spacing:-.065em;margin:12px 0 0}.section-note{color:#777;font-size:12px;line-height:1.7;max-width:280px}
-    .feature-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:14px}.feature{min-height:290px;background:var(--panel);border:1px solid var(--line);padding:28px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}.feature.large{min-height:390px}.feature:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #303030;right:-60px;bottom:-100px;transform:rotate(45deg);box-shadow:0 0 0 25px #ffffff02,0 0 0 50px #ffffff02}.feature>*{position:relative;z-index:1}.feature-label{font:10px "DM Mono",monospace;color:#888;letter-spacing:.12em}.feature h3{font-size:clamp(25px,4vw,42px);letter-spacing:-.06em;margin:10px 0}.feature p{font-size:12px;line-height:1.7;color:#888;max-width:360px}.feature-symbol{font-size:54px;font-weight:800;line-height:1;letter-spacing:-.1em}
-    .nominees{border-top:1px solid var(--line)}.nominee{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:18px;padding:19px 14px;border-bottom:1px solid var(--line);transition:background .2s}.nominee:hover{background:#111}.avatar{width:42px;height:42px;border:1px solid #444;display:grid;place-items:center;font-size:15px;font-weight:800;background:#171717}.nominee h4{margin:0 0 5px;font-size:14px}.nominee p{margin:0;color:#777;font-size:10px}.pill{border:1px solid #444;padding:7px 10px;color:#aaa;font:9px "DM Mono",monospace;text-transform:uppercase;white-space:nowrap}
-    .submit-panel{background:#f1f1ed;color:#090909;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:24px}.submit-panel .eyebrow{color:#555}.submit-panel .eyebrow:before{background:#555}.submit-panel h2{font-size:clamp(28px,5vw,48px);letter-spacing:-.07em;margin:15px 0 8px}.submit-panel p{font-size:12px;color:#555;margin:0}.submit-panel .button{background:#090909;color:#fff;border-color:#090909;white-space:nowrap}.submit-panel .button:hover{background:transparent;color:#090909}
+    .feature-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:14px}.feature{min-height:290px;background:var(--panel);border:1px solid var(--line);padding:28px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;transition:transform .35s,border-color .35s,background .35s}.feature.large{min-height:390px}.feature:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #303030;right:-60px;bottom:-100px;transform:rotate(45deg);box-shadow:0 0 0 25px #ffffff02,0 0 0 50px #ffffff02;transition:transform .6s,border-color .4s}.feature:hover{transform:translateY(-6px);border-color:#777;background:#151515}.feature:hover:after{transform:rotate(65deg) scale(1.12);border-color:#555}.feature>*{position:relative;z-index:1}.feature-label{font:10px "DM Mono",monospace;color:#888;letter-spacing:.12em}.feature h3{font-size:clamp(25px,4vw,42px);letter-spacing:-.06em;margin:10px 0}.feature p{font-size:12px;line-height:1.7;color:#888;max-width:360px}.feature-symbol{font-size:54px;font-weight:800;line-height:1;letter-spacing:-.1em;transition:transform .4s}.feature:hover .feature-symbol{transform:translateX(8px) scale(1.04)}
+    .nominees{border-top:1px solid var(--line)}.nominee{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:18px;padding:19px 14px;border-bottom:1px solid var(--line);transition:background .25s,transform .3s,border-color .25s}.nominee:hover{background:#111;transform:translateX(7px);border-color:#555}.avatar{width:42px;height:42px;border:1px solid #444;display:grid;place-items:center;font-size:15px;font-weight:800;background:#171717;transition:background .25s,color .25s,transform .35s}.nominee:hover .avatar{background:#f5f5f2;color:#090909;transform:rotate(-8deg)}.nominee h4{margin:0 0 5px;font-size:14px}.nominee p{margin:0;color:#777;font-size:10px}.pill{border:1px solid #444;padding:7px 10px;color:#aaa;font:9px "DM Mono",monospace;text-transform:uppercase;white-space:nowrap;transition:background .25s,color .25s,border-color .25s}.nominee:hover .pill{background:#f5f5f2;color:#090909;border-color:#f5f5f2}
+    .submit-panel{background:#f1f1ed;color:#090909;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:24px;position:relative;overflow:hidden}.submit-panel:after{content:"✳";position:absolute;right:34%;top:-85px;font-size:250px;line-height:1;color:#00000008;pointer-events:none;transition:transform .8s}.submit-panel:hover:after{transform:rotate(45deg)}.submit-panel>*{position:relative;z-index:1}.submit-panel .eyebrow{color:#555}.submit-panel .eyebrow:before{background:#555}.submit-panel h2{font-size:clamp(28px,5vw,48px);letter-spacing:-.07em;margin:15px 0 8px}.submit-panel p{font-size:12px;color:#555;margin:0}.submit-panel .button{background:#090909;color:#fff;border-color:#090909;white-space:nowrap}.submit-panel .button:hover{background:transparent;color:#090909}
     footer{padding:32px 0;color:#777;font:9px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase}.footer-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-    @media(max-width:760px){.wrap{width:min(100% - 32px,var(--max))}.nav{height:64px}.nav-links{display:none}.hero{padding:78px 0 60px}.hero:after{right:-250px}.hero-stats{gap:25px;margin-top:55px}.feature-grid{grid-template-columns:1fr}.feature,.feature.large{min-height:250px}.section-head{align-items:start;flex-direction:column}.section-note{max-width:420px}.submit-panel{padding:30px;align-items:flex-start;flex-direction:column}}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}.reveal.is-visible{opacity:1;transform:translateY(0)}.feature-grid .reveal:nth-child(2){transition-delay:.12s}.nominee.reveal{transition-delay:var(--delay,0ms)}
+    .hero .eyebrow,.hero h1,.hero-copy,.hero-bottom,.hero-stats{opacity:0;animation:hero-enter .8s cubic-bezier(.2,.7,.2,1) forwards}.hero .eyebrow{animation-delay:.1s}.hero h1{animation-delay:.22s}.hero-copy{animation-delay:.38s}.hero-bottom{animation-delay:.5s}.hero-stats{animation-delay:.64s}
+    @keyframes hero-enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}@keyframes topline-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes float-shape{from{transform:translateY(-8px) rotate(45deg)}to{transform:translateY(20px) rotate(65deg)}}@keyframes grid-drift{to{background-position:70px 70px}}@keyframes title-shine{0%,70%,100%{color:#777}35%{color:#f5f5f2}}
+    @media(max-width:760px){.wrap{width:min(100% - 32px,var(--max))}.nav{height:64px}.nav-links{display:none}.hero{padding:78px 0 60px}.hero:before{right:-360px}.hero:after{right:-130px;top:70px}.hero-stats{gap:25px;margin-top:55px}.feature-grid{grid-template-columns:1fr}.feature,.feature.large{min-height:250px}.section-head{align-items:start;flex-direction:column}.section-note{max-width:420px}.submit-panel{padding:30px;align-items:flex-start;flex-direction:column}.submit-panel:after{right:-20px}}
     @media(max-width:430px){.hero-stats{gap:18px}.stat strong{font-size:20px}.nominee{grid-template-columns:42px 1fr;gap:12px}.nominee .pill{grid-column:2;justify-self:start}.avatar{width:38px;height:38px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
 <body>
   <div class="topline"></div>
   <header><div class="wrap nav">
     <a class="brand" href="#top"><span class="brand-mark"><span>▲</span></span><span>PLATFORMER<br>AWARDS</span></a>
-    <nav class="nav-links"><a class="nav-link active" href="#awards">НАГРАДЫ</a><a class="nav-link" href="#nominees">КРЕАТОРЫ</a><a class="nav-link" href="#about">О ПРОЕКТЕ</a></nav>
+    <nav class="nav-links"><a class="nav-link active" href="#awards">НАГРАДЫ</a><a class="nav-link" href="#nominees">КРЕАТОРЫ</a><a class="nav-link" href="#submit">ПРЕДЛОЖИТЬ</a></nav>
     <a class="nav-cta" href="#submit">ПРЕДЛОЖИТЬ КРЕАТОРА ↗</a>
   </div></header>
   <main id="top">
-    <section class="hero"><div class="wrap">
+    <section class="hero"><div class="hero-grid"></div><div class="wrap">
       <div class="eyebrow">COMMUNITY AWARDS · GEOMETRY DASH 2.2</div>
       <h1>THE ART OF<br><span>PLATFORMER.</span></h1>
       <p class="hero-copy">Награды создателям платформер-уровней Geometry Dash. Отмечаем идеи, дизайн и людей, которые двигают комьюнити вперёд.</p>
       <div class="hero-bottom"><a class="button" href="#awards">СМОТРЕТЬ НАГРАДЫ <span class="arrow">↘</span></a><a class="button secondary" href="#nominees">СПИСОК КРЕАТОРОВ</a></div>
-      <div class="hero-stats"><div class="stat"><strong>2026</strong><span>Сезон</span></div><div class="stat"><strong>∞</strong><span>Идей</span></div></div>
+      <div class="hero-stats"><div class="stat"><strong data-count="2026">2026</strong><span>Сезон</span></div><div class="stat"><strong>∞</strong><span>Идей</span></div></div>
     </div></section>
     <section id="awards"><div class="wrap">
-      <div class="section-head"><div><div class="section-index">01 / FEATURED</div><h2 class="section-title">Главные награды</h2></div><p class="section-note">Витрина сезона. Победители появятся после проведения голосования.</p></div>
+      <div class="section-head reveal"><div><div class="section-index">01 / FEATURED</div><h2 class="section-title">Главные награды</h2></div><p class="section-note">Витрина сезона. Победители появятся после проведения голосования.</p></div>
       <div class="feature-grid">
-        <article class="feature large"><div class="feature-label">01 — MAIN AWARD</div><div><div class="feature-symbol">#01</div><h3>Platformer Creator<br>of the Year</h3><p>Главная награда автору, который сильнее всего повлиял на платформер-сцену.</p></div><div class="feature-label">WINNER · TO BE ANNOUNCED</div></article>
-        <article class="feature"><div class="feature-label">02 — LEVEL DESIGN</div><div><div class="feature-symbol">✳</div><h3>Level of the Year</h3><p>Самый запоминающийся платформер-уровень сезона.</p></div><div class="feature-label">WINNER · TO BE ANNOUNCED</div></article>
+        <article class="feature large reveal"><div class="feature-label">01 — MAIN AWARD</div><div><div class="feature-symbol">#01</div><h3>Platformer Creator<br>of the Year</h3><p>Главная награда автору, который сильнее всего повлиял на платформер-сцену.</p></div><div class="feature-label">WINNER · TO BE ANNOUNCED</div></article>
+        <article class="feature reveal"><div class="feature-label">02 — LEVEL DESIGN</div><div><div class="feature-symbol">✳</div><h3>Level of the Year</h3><p>Самый запоминающийся платформер-уровень сезона.</p></div><div class="feature-label">WINNER · TO BE ANNOUNCED</div></article>
       </div>
     </div></section>
     <section id="nominees"><div class="wrap">
       <div class="nominees" id="nominee-list">
-        <div class="nominee"><div class="avatar">01</div><div><h4>thejshadow</h4><p>Best Platformer Creator · Geometry Dash Awards 2025</p></div><span class="pill">1 место</span></div>
-        <div class="nominee"><div class="avatar">02</div><div><h4>No ob</h4><p>Best Platformer Creator · Geometry Dash Awards 2025</p></div><span class="pill">2 место</span></div>
-        <div class="nominee"><div class="avatar">03</div><div><h4>16lord</h4><p>Best Platformer Creator · Geometry Dash Awards 2025</p></div><span class="pill">3 место</span></div>
-        <div class="nominee"><div class="avatar">04</div><div><h4>GDTicLos</h4><p>Best Platformer Creator · Geometry Dash Awards 2025</p></div><span class="pill">4 место</span></div>
-        <div class="nominee"><div class="avatar">05</div><div><h4>Alt3r</h4><p>Освоил все триггеры за месяц</p></div><span class="pill">5 место</span></div>
+        <div class="nominee reveal" style="--delay:0ms"><div class="avatar">01</div><div><h4>thejshadow</h4><p>Best Platformer Creator · Geometry Dash Awards 2025</p></div><span class="pill">1 место</span></div>
+        <div class="nominee reveal" style="--delay:90ms"><div class="avatar">02</div><div><h4>No ob</h4><p>Best Platformer Creator · Geometry Dash Awards 2025</p></div><span class="pill">2 место</span></div>
+        <div class="nominee reveal" style="--delay:180ms"><div class="avatar">03</div><div><h4>16lord</h4><p>Best Platformer Creator · Geometry Dash Awards 2025</p></div><span class="pill">3 место</span></div>
+        <div class="nominee reveal" style="--delay:270ms"><div class="avatar">04</div><div><h4>GDTicLos</h4><p>Best Platformer Creator · Geometry Dash Awards 2025</p></div><span class="pill">4 место</span></div>
+        <div class="nominee reveal" style="--delay:360ms"><div class="avatar">05</div><div><h4>Alt3r</h4><p>Освоил все триггеры за месяц</p></div><span class="pill">5 место</span></div>
       </div>
     </div></section>
-    <section id="submit"><div class="wrap"><div class="submit-panel">
+    <section id="submit"><div class="wrap"><div class="submit-panel reveal">
       <div><div class="eyebrow">YOUR COMMUNITY. YOUR AWARDS.</div><h2>Знаешь достойного креатора?</h2><p>Предложи участника для следующего списка номинантов.</p></div>
       <a class="button" href="https://github.com/djdhsvsbdb-design/Platformer-awards/issues/new" target="_blank" rel="noreferrer">ПРЕДЛОЖИТЬ УЧАСТНИКА ↗</a>
     </div></div></section>
   </main>
   <footer><div class="wrap footer-inner"><span>© 2026 PLATFORMER AWARDS</span><span>FAN PROJECT · NOT AFFILIATED WITH ROBTOP GAMES</span><a href="#top">BACK TO TOP ↑</a></div></footer>
+  <script>
+    (() => {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealItems = document.querySelectorAll('.reveal');
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        revealItems.forEach(item => item.classList.add('is-visible'));
+      } else {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+        revealItems.forEach(item => observer.observe(item));
+      }
+
+      const year = document.querySelector('[data-count]');
+      if (year && !reduceMotion) {
+        const target = Number(year.dataset.count);
+        const start = performance.now();
+        const duration = 1100;
+        const tick = now => {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 4);
+          year.textContent = Math.round(target * eased).toString();
+          if (progress < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+    })();
+  </script>
 </body>
 </html>
