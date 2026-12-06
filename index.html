@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Platformer Awards — награды создателям платформер-уровней Geometry Dash.">
+  <title>Platformer Awards — Geometry Dash</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root{color-scheme:dark;--bg:#090909;--panel:#111;--panel2:#171717;--line:#292929;--muted:#858585;--white:#f5f5f2;--soft:#c9c9c4;--max:1180px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Manrope,Arial,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}
+    .wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.mono,.eyebrow,.tag,.nav-link,.number{font-family:"DM Mono",monospace;text-transform:uppercase;letter-spacing:.11em}
+    .topline{height:3px;background:var(--white)}header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#090909ed;backdrop-filter:blur(14px);z-index:10}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:12px;align-items:center;font-size:14px;font-weight:800;letter-spacing:.06em}.brand-mark{width:30px;height:30px;border:1px solid var(--white);display:grid;place-items:center;font-size:16px;transform:rotate(45deg)}.brand-mark span{transform:rotate(-45deg)}
+    .nav-links{display:flex;gap:30px}.nav-link{font-size:10px;color:#aaa;transition:color .2s}.nav-link:hover,.nav-link.active{color:#fff}.nav-cta{border:1px solid #555;padding:11px 16px;font-size:11px;font-weight:700;transition:.2s}.nav-cta:hover{background:#fff;color:#000}
+    .hero{padding:106px 0 84px;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}.hero:after{content:"";position:absolute;width:480px;height:480px;border:1px solid #242424;border-radius:50%;right:-80px;top:-155px;box-shadow:0 0 0 45px #ffffff03,0 0 0 90px #ffffff02;pointer-events:none}
+    .eyebrow{font-size:10px;color:#aaa;display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:22px;height:1px;background:#aaa}
+    h1{font-size:clamp(54px,9vw,112px);line-height:.91;letter-spacing:-.085em;margin:28px 0 24px;font-weight:800;max-width:900px}h1 span{color:#777}.hero-copy{font-size:15px;line-height:1.8;color:#aaa;max-width:510px}.hero-bottom{display:flex;align-items:center;gap:14px;margin-top:38px;flex-wrap:wrap}.button{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:15px 20px;background:var(--white);color:#090909;font-size:11px;font-weight:800;letter-spacing:.04em;border:1px solid var(--white);cursor:pointer;transition:.2s}.button:hover{background:transparent;color:var(--white)}.button.secondary{background:transparent;color:var(--white);border-color:#444}.button.secondary:hover{background:#fff;color:#000}.arrow{font-size:16px}
+    .hero-stats{display:flex;gap:50px;margin-top:75px}.stat strong{display:block;font-size:24px;letter-spacing:-.05em}.stat span{font:9px "DM Mono",monospace;color:#777;letter-spacing:.1em;text-transform:uppercase}
+    section{padding:82px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:32px}.section-index{font:10px "DM Mono",monospace;color:#777}.section-title{font-size:clamp(30px,5vw,48px);letter-spacing:-.065em;margin:12px 0 0}.section-note{color:#777;font-size:12px;line-height:1.7;max-width:280px}
+    .feature-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:14px}.feature{min-height:290px;background:var(--panel);border:1px solid var(--line);padding:28px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}.feature.large{min-height:390px}.feature:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #303030;right:-60px;bottom:-100px;transform:rotate(45deg);box-shadow:0 0 0 25px #ffffff02,0 0 0 50px #ffffff02}.feature>*{position:relative;z-index:1}.feature-label{font:10px "DM Mono",monospace;color:#888;letter-spacing:.12em}.feature h3{font-size:clamp(25px,4vw,42px);letter-spacing:-.06em;margin:10px 0}.feature p{font-size:12px;line-height:1.7;color:#888;max-width:360px}.feature-symbol{font-size:54px;font-weight:800;line-height:1;letter-spacing:-.1em}
+    .categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.category{border:1px solid var(--line);background:#101010;padding:22px;min-height:148px;transition:.2s}.category:hover{border-color:#888;transform:translateY(-2px)}.category .number{font-size:10px;color:#666}.category h3{font-size:16px;letter-spacing:-.03em;margin:22px 0 7px}.category p{margin:0;color:#777;font-size:11px;line-height:1.6}
+    .nominee-toolbar{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:18px}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tab{background:transparent;border:1px solid #333;color:#888;padding:9px 13px;font:10px "DM Mono",monospace;cursor:pointer}.tab.active,.tab:hover{background:#f5f5f2;color:#090909;border-color:#f5f5f2}.search{background:#101010;border:1px solid #333;color:#fff;padding:10px 13px;width:210px;outline:none;font-size:11px}.search:focus{border-color:#aaa}
+    .nominees{border-top:1px solid var(--line)}.nominee{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:18px;padding:19px 14px;border-bottom:1px solid var(--line);transition:background .2s}.nominee:hover{background:#111}.avatar{width:42px;height:42px;border:1px solid #444;display:grid;place-items:center;font-size:15px;font-weight:800;background:#171717}.nominee h4{margin:0 0 5px;font-size:14px}.nominee p{margin:0;color:#777;font-size:10px}.pill{border:1px solid #444;padding:7px 10px;color:#aaa;font:9px "DM Mono",monospace;text-transform:uppercase;white-space:nowrap}.empty{padding:40px;text-align:center;color:#777;font-size:12px}
+    .timeline{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}.step{padding:24px;border-right:1px solid var(--line)}.step:last-child{border:0}.step .number{color:#777;font-size:10px}.step h3{font-size:15px;margin:26px 0 8px}.step p{font-size:11px;line-height:1.7;color:#777;margin:0}
+    .submit-panel{background:#f1f1ed;color:#090909;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:24px}.submit-panel .eyebrow{color:#555}.submit-panel .eyebrow:before{background:#555}.submit-panel h2{font-size:clamp(28px,5vw,48px);letter-spacing:-.07em;margin:15px 0 8px}.submit-panel p{font-size:12px;color:#555;margin:0}.submit-panel .button{background:#090909;color:#fff;border-color:#090909;white-space:nowrap}.submit-panel .button:hover{background:transparent;color:#090909}
+    footer{padding:32px 0;color:#777;font:9px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase}.footer-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    @media(max-width:760px){.wrap{width:min(100% - 32px,var(--max))}.nav{height:64px}.nav-links{display:none}.hero{padding:78px 0 60px}.hero:after{right:-250px}.hero-stats{gap:25px;margin-top:55px}.feature-grid{grid-template-columns:1fr}.feature,.feature.large{min-height:250px}.categories{grid-template-columns:repeat(2,1fr)}.section-head{align-items:start;flex-direction:column}.section-note{max-width:420px}.nominee-toolbar{align-items:stretch;flex-direction:column}.search{width:100%}.timeline{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}.submit-panel{padding:30px;align-items:flex-start;flex-direction:column}}
+    @media(max-width:430px){.categories{grid-template-columns:1fr}.hero-stats{gap:18px}.stat strong{font-size:20px}.nominee{grid-template-columns:42px 1fr;gap:12px}.nominee .pill{grid-column:2;justify-self:start}.avatar{width:38px;height:38px}}
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header><div class="wrap nav">
+    <a class="brand" href="#top"><span class="brand-mark"><span>▲</span></span><span>PLATFORMER<br>AWARDS</span></a>
+    <nav class="nav-links"><a class="nav-link active" href="#awards">НАГРАДЫ</a><a class="nav-link" href="#categories">НОМИНАЦИИ</a><a class="nav-link" href="#nominees">КРЕАТОРЫ</a><a class="nav-link" href="#about">О ПРОЕКТЕ</a></nav>
+    <a class="nav-cta" href="#submit">ПРЕДЛОЖИТЬ КРЕАТОРА ↗</a>
+  </div></header>
+  <main id="top">
+    <section class="hero"><div class="wrap">
+      <div class="eyebrow">COMMUNITY AWARDS · GEOMETRY DASH 2.2</div>
+      <h1>THE ART OF<br><span>PLATFORMER.</span></h1>
+      <p class="hero-copy">Награды создателям платформер-уровней Geometry Dash. Отмечаем идеи, дизайн и людей, которые двигают комьюнити вперёд.</p>
+      <div class="hero-bottom"><a class="button" href="#awards">СМОТРЕТЬ НАГРАДЫ <span class="arrow">↘</span></a><a class="button secondary" href="#nominees">СПИСОК КРЕАТОРОВ</a></div>
+      <div class="hero-stats"><div class="stat"><strong>2026</strong><span>Сезон</span></div><div class="stat"><strong>06</strong><span>Категорий</span></div><div class="stat"><strong>∞</strong><span>Идей</span></div></div>
+    </div></section>
+    <section id="awards"><div class="wrap">
+      <div class="section-head"><div><div class="section-index">01 / FEATURED</div><h2 class="section-title">Главные награды</h2></div><p class="section-note">Витрина сезона. Победители появятся после проведения голосования.</p></div>
+      <div class="feature-grid">
+        <article class="feature large"><div class="feature-label">01 — MAIN AWARD</div><div><div class="feature-symbol">#01</div><h3>Platformer Creator<br>of the Year</h3><p>Главная награда автору, который сильнее всего повлиял на платформер-сцену.</p></div><div class="feature-label">WINNER · TO BE ANNOUNCED</div></article>
+        <article class="feature"><div class="feature-label">02 — LEVEL DESIGN</div><div><div class="feature-symbol">✳</div><h3>Level of the Year</h3><p>Самый запоминающийся платформер-уровень сезона.</p></div><div class="feature-label">WINNER · TO BE ANNOUNCED</div></article>
+      </div>
+    </div></section>
+    <section id="categories"><div class="wrap">
+      <div class="section-head"><div><div class="section-index">02 / CATEGORIES</div><h2 class="section-title">Номинации</h2></div><p class="section-note">Набор категорий можно менять под формат вашего голосования.</p></div>
+      <div class="categories">
+        <article class="category"><div class="number">CATEGORY / 01</div><h3>Лучший креатор</h3><p>Общий вклад в платформер-сообщество.</p></article>
+        <article class="category"><div class="number">CATEGORY / 02</div><h3>Лучший уровень</h3><p>Идея, исполнение и общее впечатление.</p></article>
+        <article class="category"><div class="number">CATEGORY / 03</div><h3>Лучший геймплей</h3><p>Управление, механики и игровой процесс.</p></article>
+        <article class="category"><div class="number">CATEGORY / 04</div><h3>Лучший визуал</h3><p>Оформление, стиль и атмосфера.</p></article>
+        <article class="category"><div class="number">CATEGORY / 05</div><h3>Самая свежая идея</h3><p>Необычная механика или оригинальный подход.</p></article>
+        <article class="category"><div class="number">CATEGORY / 06</div><h3>Прорыв года</h3><p>Новый автор, который заметно вырос.</p></article>
+      </div>
+    </div></section>
+    <section id="nominees"><div class="wrap">
+      <div class="section-head"><div><div class="section-index">03 / COMMUNITY</div><h2 class="section-title">Креаторы</h2></div><p class="section-note">Здесь будет список участников и номинантов. Сейчас это демонстрационные карточки.</p></div>
+      <div class="nominee-toolbar"><div class="tabs" role="group" aria-label="Фильтр креаторов"><button class="tab active" data-filter="all">ВСЕ</button><button class="tab" data-filter="creator">КРЕАТОРЫ</button><button class="tab" data-filter="rising">НОВЫЕ ИМЕНА</button></div><input class="search" id="search" type="search" placeholder="Поиск по нику..." aria-label="Поиск по нику"></div>
+      <div class="nominees" id="nominee-list">
+        <div class="nominee" data-kind="creator" data-name="creator name"><div class="avatar">?</div><div><h4>Creator Name</h4><p>Номинация: лучший креатор · Добавьте описание</p></div><span class="pill">Номинант</span></div>
+        <div class="nominee" data-kind="creator" data-name="level maker"><div class="avatar">?</div><div><h4>Level Maker</h4><p>Номинация: лучший уровень · Добавьте описание</p></div><span class="pill">Номинант</span></div>
+        <div class="nominee" data-kind="rising" data-name="new talent"><div class="avatar">?</div><div><h4>New Talent</h4><p>Номинация: прорыв года · Добавьте описание</p></div><span class="pill">Новый автор</span></div>
+        <div class="empty" id="empty" hidden>Ничего не найдено.</div>
+      </div>
+    </div></section>
+    <section id="about"><div class="wrap">
+      <div class="section-head"><div><div class="section-index">04 / HOW IT WORKS</div><h2 class="section-title">Как это устроено</h2></div></div>
+      <div class="timeline">
+        <article class="step"><div class="number">STEP 01</div><h3>Номинации</h3><p>Комьюнити предлагает креаторов и уровни для каждой категории.</p></article>
+        <article class="step"><div class="number">STEP 02</div><h3>Голосование</h3><p>Участники выбирают фаворитов. Правила и сроки будут опубликованы отдельно.</p></article>
+        <article class="step"><div class="number">STEP 03</div><h3>Результаты</h3><p>Победители объявляются на сайте после завершения голосования.</p></article>
+      </div>
+    </div></section>
+    <section id="submit"><div class="wrap"><div class="submit-panel">
+      <div><div class="eyebrow">YOUR COMMUNITY. YOUR AWARDS.</div><h2>Знаешь достойного креатора?</h2><p>Предложи участника для следующего списка номинантов.</p></div>
+      <a class="button" href="https://github.com/djdhsvsbdb-design/Platformer-awards/issues/new" target="_blank" rel="noreferrer">ПРЕДЛОЖИТЬ УЧАСТНИКА ↗</a>
+    </div></div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>© 2026 PLATFORMER AWARDS</span><span>FAN PROJECT · NOT AFFILIATED WITH ROBTOP GAMES</span><a href="#top">BACK TO TOP ↑</a></div></footer>
+  <script>
+    const tabs=[...document.querySelectorAll('.tab')], rows=[...document.querySelectorAll('.nominee')], search=document.querySelector('#search'), empty=document.querySelector('#empty');
+    let filter='all';
+    function update(){const q=search.value.trim().toLowerCase();let shown=0;rows.forEach(row=>{const okType=filter==='all'||row.dataset.kind===filter;const okText=row.dataset.name.includes(q);row.hidden=!(okType&&okText);if(!row.hidden)shown++});empty.hidden=shown!==0}
+    tabs.forEach(tab=>tab.addEventListener('click',()=>{tabs.forEach(t=>t.classList.remove('active'));tab.classList.add('active');filter=tab.dataset.filter;update()}));
+    search.addEventListener('input',update);
+    document.querySelectorAll('.nav-link').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('.nav-link').forEach(x=>x.classList.remove('active'));link.classList.add('active')}));
+  </script>
+</body>
+</html>
