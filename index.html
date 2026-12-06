@@ -21,12 +21,9 @@
     section{padding:82px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:32px}.section-index{font:10px "DM Mono",monospace;color:#777}.section-title{font-size:clamp(30px,5vw,48px);letter-spacing:-.065em;margin:12px 0 0}.section-note{color:#777;font-size:12px;line-height:1.7;max-width:280px}
     .feature-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:14px}.feature{min-height:290px;background:var(--panel);border:1px solid var(--line);padding:28px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}.feature.large{min-height:390px}.feature:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #303030;right:-60px;bottom:-100px;transform:rotate(45deg);box-shadow:0 0 0 25px #ffffff02,0 0 0 50px #ffffff02}.feature>*{position:relative;z-index:1}.feature-label{font:10px "DM Mono",monospace;color:#888;letter-spacing:.12em}.feature h3{font-size:clamp(25px,4vw,42px);letter-spacing:-.06em;margin:10px 0}.feature p{font-size:12px;line-height:1.7;color:#888;max-width:360px}.feature-symbol{font-size:54px;font-weight:800;line-height:1;letter-spacing:-.1em}
     .categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.category{border:1px solid var(--line);background:#101010;padding:22px;min-height:148px;transition:.2s}.category:hover{border-color:#888;transform:translateY(-2px)}.category .number{font-size:10px;color:#666}.category h3{font-size:16px;letter-spacing:-.03em;margin:22px 0 7px}.category p{margin:0;color:#777;font-size:11px;line-height:1.6}
-    .nominee-toolbar{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:18px}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tab{background:transparent;border:1px solid #333;color:#888;padding:9px 13px;font:10px "DM Mono",monospace;cursor:pointer}.tab.active,.tab:hover{background:#f5f5f2;color:#090909;border-color:#f5f5f2}.search{background:#101010;border:1px solid #333;color:#fff;padding:10px 13px;width:210px;outline:none;font-size:11px}.search:focus{border-color:#aaa}
-    .nominees{border-top:1px solid var(--line)}.nominee{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:18px;padding:19px 14px;border-bottom:1px solid var(--line);transition:background .2s}.nominee:hover{background:#111}.avatar{width:42px;height:42px;border:1px solid #444;display:grid;place-items:center;font-size:15px;font-weight:800;background:#171717}.nominee h4{margin:0 0 5px;font-size:14px}.nominee p{margin:0;color:#777;font-size:10px}.pill{border:1px solid #444;padding:7px 10px;color:#aaa;font:9px "DM Mono",monospace;text-transform:uppercase;white-space:nowrap}.empty{padding:40px;text-align:center;color:#777;font-size:12px}
-    .timeline{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}.step{padding:24px;border-right:1px solid var(--line)}.step:last-child{border:0}.step .number{color:#777;font-size:10px}.step h3{font-size:15px;margin:26px 0 8px}.step p{font-size:11px;line-height:1.7;color:#777;margin:0}
-    .submit-panel{background:#f1f1ed;color:#090909;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:24px}.submit-panel .eyebrow{color:#555}.submit-panel .eyebrow:before{background:#555}.submit-panel h2{font-size:clamp(28px,5vw,48px);letter-spacing:-.07em;margin:15px 0 8px}.submit-panel p{font-size:12px;color:#555;margin:0}.submit-panel .button{background:#090909;color:#fff;border-color:#090909;white-space:nowrap}.submit-panel .button:hover{background:transparent;color:#090909}
+        .nominees{border-top:1px solid var(--line)}.nominee{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:18px;padding:19px 14px;border-bottom:1px solid var(--line);transition:background .2s}.nominee:hover{background:#111}.avatar{width:42px;height:42px;border:1px solid #444;display:grid;place-items:center;font-size:15px;font-weight:800;background:#171717}.nominee h4{margin:0 0 5px;font-size:14px}.nominee p{margin:0;color:#777;font-size:10px}.pill{border:1px solid #444;padding:7px 10px;color:#aaa;font:9px "DM Mono",monospace;text-transform:uppercase;white-space:nowrap}        .submit-panel{background:#f1f1ed;color:#090909;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:24px}.submit-panel .eyebrow{color:#555}.submit-panel .eyebrow:before{background:#555}.submit-panel h2{font-size:clamp(28px,5vw,48px);letter-spacing:-.07em;margin:15px 0 8px}.submit-panel p{font-size:12px;color:#555;margin:0}.submit-panel .button{background:#090909;color:#fff;border-color:#090909;white-space:nowrap}.submit-panel .button:hover{background:transparent;color:#090909}
     footer{padding:32px 0;color:#777;font:9px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase}.footer-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-    @media(max-width:760px){.wrap{width:min(100% - 32px,var(--max))}.nav{height:64px}.nav-links{display:none}.hero{padding:78px 0 60px}.hero:after{right:-250px}.hero-stats{gap:25px;margin-top:55px}.feature-grid{grid-template-columns:1fr}.feature,.feature.large{min-height:250px}.categories{grid-template-columns:repeat(2,1fr)}.section-head{align-items:start;flex-direction:column}.section-note{max-width:420px}.nominee-toolbar{align-items:stretch;flex-direction:column}.search{width:100%}.timeline{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}.submit-panel{padding:30px;align-items:flex-start;flex-direction:column}}
+    @media(max-width:760px){.wrap{width:min(100% - 32px,var(--max))}.nav{height:64px}.nav-links{display:none}.hero{padding:78px 0 60px}.hero:after{right:-250px}.hero-stats{gap:25px;margin-top:55px}.feature-grid{grid-template-columns:1fr}.feature,.feature.large{min-height:250px}.categories{grid-template-columns:repeat(2,1fr)}.section-head{align-items:start;flex-direction:column}.section-note{max-width:420px}.nominee-toolbar{align-items:stretch;flex-direction:column}.search{width:100%}.submit-panel{padding:30px;align-items:flex-start;flex-direction:column}}
     @media(max-width:430px){.categories{grid-template-columns:1fr}.hero-stats{gap:18px}.stat strong{font-size:20px}.nominee{grid-template-columns:42px 1fr;gap:12px}.nominee .pill{grid-column:2;justify-self:start}.avatar{width:38px;height:38px}}
   </style>
 </head>
@@ -54,22 +51,12 @@
     </div></section>
     <section id="nominees"><div class="wrap">
       <div class="section-head"><div><div class="section-index">03 / COMMUNITY</div><h2 class="section-title">Креаторы</h2></div><p class="section-note">Здесь будет список участников и номинантов. Сейчас это демонстрационные карточки.</p></div>
-      <div class="nominee-toolbar"><div class="tabs" role="group" aria-label="Фильтр креаторов"><button class="tab active" data-filter="all">ВСЕ</button><button class="tab" data-filter="creator">КРЕАТОРЫ</button><button class="tab" data-filter="rising">НОВЫЕ ИМЕНА</button></div><input class="search" id="search" type="search" placeholder="Поиск по нику..." aria-label="Поиск по нику"></div>
       <div class="nominees" id="nominee-list">
         <div class="nominee" data-kind="creator" data-name="thejshadow"><div class="avatar">01</div><div><h4>thejshadow</h4><p>Best Platformer Creator · Geometry Dash Awards 2025</p></div><span class="pill">1 место</span></div>
         <div class="nominee" data-kind="creator" data-name="no ob"><div class="avatar">02</div><div><h4>No ob</h4><p>Best Platformer Creator · Geometry Dash Awards 2025</p></div><span class="pill">2 место</span></div>
         <div class="nominee" data-kind="creator" data-name="16lord"><div class="avatar">03</div><div><h4>16lord</h4><p>Best Platformer Creator · Geometry Dash Awards 2025</p></div><span class="pill">3 место</span></div>
         <div class="nominee" data-kind="creator" data-name="gdticlos"><div class="avatar">04</div><div><h4>GDTicLos</h4><p>Best Platformer Creator · Geometry Dash Awards 2025</p></div><span class="pill">4 место</span></div>
         <div class="nominee" data-kind="creator" data-name="alt3r"><div class="avatar">05</div><div><h4>Alt3r</h4><p>Освоил все триггеры за месяц</p></div><span class="pill">5 место</span></div>
-        <div class="empty" id="empty" hidden>Ничего не найдено.</div>
-      </div>
-    </div></section>
-    <section id="about"><div class="wrap">
-      <div class="section-head"><div><div class="section-index">04 / HOW IT WORKS</div><h2 class="section-title">Как это устроено</h2></div></div>
-      <div class="timeline">
-        <article class="step"><div class="number">STEP 01</div><h3>Номинации</h3><p>Комьюнити предлагает креаторов и уровни для каждой категории.</p></article>
-        <article class="step"><div class="number">STEP 02</div><h3>Голосование</h3><p>Участники выбирают фаворитов. Правила и сроки будут опубликованы отдельно.</p></article>
-        <article class="step"><div class="number">STEP 03</div><h3>Результаты</h3><p>Победители объявляются на сайте после завершения голосования.</p></article>
       </div>
     </div></section>
     <section id="submit"><div class="wrap"><div class="submit-panel">
@@ -78,13 +65,6 @@
     </div></div></section>
   </main>
   <footer><div class="wrap footer-inner"><span>© 2026 PLATFORMER AWARDS</span><span>FAN PROJECT · NOT AFFILIATED WITH ROBTOP GAMES</span><a href="#top">BACK TO TOP ↑</a></div></footer>
-  <script>
-    const tabs=[...document.querySelectorAll('.tab')], rows=[...document.querySelectorAll('.nominee')], search=document.querySelector('#search'), empty=document.querySelector('#empty');
-    let filter='all';
-    function update(){const q=search.value.trim().toLowerCase();let shown=0;rows.forEach(row=>{const okType=filter==='all'||row.dataset.kind===filter;const okText=row.dataset.name.includes(q);row.hidden=!(okType&&okText);if(!row.hidden)shown++});empty.hidden=shown!==0}
-    tabs.forEach(tab=>tab.addEventListener('click',()=>{tabs.forEach(t=>t.classList.remove('active'));tab.classList.add('active');filter=tab.dataset.filter;update()}));
-    search.addEventListener('input',update);
-    document.querySelectorAll('.nav-link').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('.nav-link').forEach(x=>x.classList.remove('active'));link.classList.add('active')}));
-  </script>
+
 </body>
 </html>
